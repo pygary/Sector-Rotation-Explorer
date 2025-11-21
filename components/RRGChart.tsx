@@ -1,3 +1,4 @@
+
 import React, { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
 import { RRGSeries, RRGPoint, ChartDimensions } from '../types';
@@ -13,7 +14,7 @@ const RRGChart: React.FC<RRGChartProps> = ({ data }) => {
   const [dimensions, setDimensions] = useState<ChartDimensions>({
     width: 800,
     height: 600,
-    margin: { top: 20, right: 20, bottom: 20, left: 20 }
+    margin: { top: 20, right: 30, bottom: 40, left: 40 }
   });
 
   // Handle resize
@@ -122,24 +123,44 @@ const RRGChart: React.FC<RRGChartProps> = ({ data }) => {
       .attr("class", "grid-lines opacity-10 text-slate-400")
       .call(yAxis);
 
+    // Axis Labels
+    g.append("text")
+      .attr("x", innerWidth / 2)
+      .attr("y", innerHeight + 35)
+      .attr("text-anchor", "middle")
+      .attr("fill", "#94a3b8")
+      .attr("font-size", "12px")
+      .attr("font-weight", "bold")
+      .text("JdK RS-Ratio (Trend Strength)");
+
+    g.append("text")
+      .attr("transform", "rotate(-90)")
+      .attr("x", -innerHeight / 2)
+      .attr("y", -25)
+      .attr("text-anchor", "middle")
+      .attr("fill", "#94a3b8")
+      .attr("font-size", "12px")
+      .attr("font-weight", "bold")
+      .text("JdK RS-Momentum (Rate of Change)");
+
     // Crosshair (100, 100)
     g.append("line")
       .attr("x1", xScale(100))
       .attr("x2", xScale(100))
       .attr("y1", 0)
       .attr("y2", innerHeight)
-      .attr("stroke", "#94a3b8") // slate-400
-      .attr("stroke-width", 1.5)
-      .attr("stroke-dasharray", "5,5");
+      .attr("stroke", "#64748b") 
+      .attr("stroke-width", 2)
+      .attr("stroke-dasharray", "4,4");
 
     g.append("line")
       .attr("x1", 0)
       .attr("x2", innerWidth)
       .attr("y1", yScale(100))
       .attr("y2", yScale(100))
-      .attr("stroke", "#94a3b8")
-      .attr("stroke-width", 1.5)
-      .attr("stroke-dasharray", "5,5");
+      .attr("stroke", "#64748b")
+      .attr("stroke-width", 2)
+      .attr("stroke-dasharray", "4,4");
 
     // Labels for Quadrants
     const labelOffset = 20;

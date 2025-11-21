@@ -9,20 +9,30 @@ export const fetchRRGData = async (): Promise<RRGSeries[]> => {
   const model = 'gemini-2.5-flash';
 
   const prompt = `
-    Act as a data processing engine running a Python script using the 'yfinance' library.
+    Act as a quantitative financial analysis engine executing a Python script with 'yfinance'.
     
     Configuration:
     tickers = ${JSON.stringify(TICKERS)}
     benchmark = '${BENCHMARK}'
     tail = ${TAIL_LENGTH}
     
+    Algorithm (JdK RRG Logic):
+    1. Calculate Relative Strength (RS): (Price_Ticker / Price_${BENCHMARK}) * 100.
+    2. Calculate RS-Ratio (X-Axis): Measure of the trend strength. Formula approx: (RS / MovingAverage(RS)) * 100.
+       - Values > 100 indicate the sector is outperforming the benchmark.
+    3. Calculate RS-Momentum (Y-Axis): Rate of change of the RS-Ratio. Formula approx: RateOfChange(RS_Ratio) * 100.
+       - Values > 100 indicate the trend is accelerating.
+    
     Task:
-    1. Simulate fetching historical daily closing prices for the provided tickers from Yahoo Finance.
-    2. Calculate the Relative Rotation Graph (RRG) components:
-       - RS-Ratio: The normalized relative strength vs ${BENCHMARK}.
-       - RS-Momentum: The rate of change of the RS-Ratio.
-    3. Generate the trailing ${TAIL_LENGTH} days of data for each ticker based on ACTUAL recent market trends and sector rotations (e.g., if Tech is strong, place it in Leading; if Energy is weak, place it in Lagging).
-    4. SPY (Benchmark) should be centered near 100, 100.
+    1. Simulate fetching daily closing prices and applying the logic above.
+    2. Generate ${TAIL_LENGTH} trailing daily data points for each ticker.
+    3. Ensure the data reflects ACTUAL current market rotation dynamics:
+       - Sectors with strong uptrends vs SPY goes to Leading (Ratio > 100, Mom > 100).
+       - Sectors losing momentum goes to Weakening (Ratio > 100, Mom < 100).
+       - Weak sectors goes to Lagging (Ratio < 100, Mom < 100).
+       - Recovering sectors goes to Improving (Ratio < 100, Mom > 100).
+    4. Ensure trajectories generally rotate CLOCKWISE around the benchmark (100, 100).
+    5. Center ${BENCHMARK} at exactly 100, 100.
     
     Return the result as a JSON array.
   `;

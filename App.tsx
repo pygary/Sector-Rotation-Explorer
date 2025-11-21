@@ -105,13 +105,39 @@ const App: React.FC = () => {
               )}
             </div>
 
-            <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-6 backdrop-blur-sm text-sm text-slate-400">
-              <h4 className="font-medium text-slate-200 mb-2">How to read this chart</h4>
-              <ul className="space-y-2 list-disc pl-4">
-                <li><strong className="text-green-400">Leading (TR):</strong> Strong uptrend, outperforming {BENCHMARK}.</li>
-                <li><strong className="text-yellow-400">Weakening (BR):</strong> Uptrend stalling, losing momentum.</li>
-                <li><strong className="text-red-400">Lagging (BL):</strong> Downtrend, underperforming {BENCHMARK}.</li>
-                <li><strong className="text-blue-400">Improving (TL):</strong> Downtrend slowing, gaining momentum.</li>
+            <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-6 backdrop-blur-sm text-xs text-slate-400">
+              <h4 className="font-medium text-slate-200 mb-3 text-sm">RRG Logic & Quadrants</h4>
+              
+              <div className="space-y-3">
+                <div>
+                  <strong className="text-slate-300 block">X-Axis: RS-Ratio</strong>
+                  <span className="opacity-70">Trend Strength. {'>'}100 means outperforming {BENCHMARK}.</span>
+                </div>
+                <div>
+                  <strong className="text-slate-300 block">Y-Axis: RS-Momentum</strong>
+                  <span className="opacity-70">Trend Momentum. {'>'}100 means trend is accelerating.</span>
+                </div>
+              </div>
+              
+              <hr className="my-3 border-slate-700/50" />
+
+              <ul className="space-y-2">
+                <li className="flex items-start gap-2">
+                  <div className="w-2 h-2 rounded-full bg-green-400 mt-1 shrink-0" />
+                  <div><strong className="text-green-400">Leading (NE):</strong> Strong trend + High momentum. Buy/Hold.</div>
+                </li>
+                <li className="flex items-start gap-2">
+                  <div className="w-2 h-2 rounded-full bg-yellow-400 mt-1 shrink-0" />
+                  <div><strong className="text-yellow-400">Weakening (SE):</strong> Strong trend + Losing momentum. Caution.</div>
+                </li>
+                <li className="flex items-start gap-2">
+                  <div className="w-2 h-2 rounded-full bg-red-400 mt-1 shrink-0" />
+                  <div><strong className="text-red-400">Lagging (SW):</strong> Weak trend + Low momentum. Avoid.</div>
+                </li>
+                <li className="flex items-start gap-2">
+                  <div className="w-2 h-2 rounded-full bg-blue-400 mt-1 shrink-0" />
+                  <div><strong className="text-blue-400">Improving (NW):</strong> Weak trend + Gaining momentum. Watch.</div>
+                </li>
               </ul>
             </div>
           </div>
