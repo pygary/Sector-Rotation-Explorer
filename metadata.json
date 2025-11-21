@@ -1,0 +1,5 @@
+{
+  "name": "Market Rotation Explorer",
+  "description": "A Relative Rotation Graph (RRG) visualizer analyzing sector ETFs against SPY using Gemini-generated market simulation data.",
+  "requestFramePermissions": []
+}
